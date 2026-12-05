@@ -37,15 +37,15 @@
   "dq_stale": false,
   "dq_ffill_tail": [],
   "data_latest_date": "2026-12-04",
-  "data_busday_gap": 0,
+  "data_busday_gap": 1,
   "target_vol": 0.2,
   "iv_est": 139.9,
-  "vix": 21.8,
+  "vix": 21.7,
   "csp_strike": 38.33,
   "csp_delta": -0.2,
   "csp_otm_pct": 22.4,
   "csp_premium": 2.72,
   "csp_margin_2x": 7666.0,
   "csp_expiry_days": 30,
-  "updated_at": "2026-12-04T21:18:40.644887Z"
+  "updated_at": "2026-12-05T07:59:16.082884Z"
 }
