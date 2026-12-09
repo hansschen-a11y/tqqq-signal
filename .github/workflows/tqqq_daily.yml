@@ -1,15 +1,9 @@
 name: TQQQ Daily Signal
 on:
-  schedule:
-    # 2026-11-24 自癒：GitHub 排程常延遲 3-7 小時、偶爾整天丟掉（11/21、11/23 都沒跑）
-    # → 改成 5 個備援時段（避開整點/半點的尖峰），由下方 guard 確保「美東同一天只推一次」
-    # 全部時段都落在美東當天收盤後（冬令 16:37–22:07 ET；夏令 17:37–23:07 ET）
-    - cron: '37 21 * * 1-5'    # 美東週一~五
-    - cron: '53 22 * * 1-5'
-    - cron: '19 0 * * 2-6'     # UTC 已跨日 → 星期欄位 +1
-    - cron: '41 1 * * 2-6'
-    - cron: '7 3 * * 2-6'
-  workflow_dispatch:           # 手動觸發（一律執行，不受 guard 限制）
+  # 2026-12-10：拿掉 GitHub schedule。GitHub 排程常延遲數小時，延遲到美東跨日後 guard 會誤判成「新的一天」，
+  # 把前一天的訊號再推一次（12/08、12/09 都發生一天兩則）。改由 Claude 排程任務在台北 08:00 觸發 workflow_dispatch，
+  # 每天只送一則；該任務負責驗證與失敗重試。
+  workflow_dispatch:           # 唯一觸發方式（一律執行）
 permissions:
   contents: write              # 2026-07-22: 改用內建 GITHUB_TOKEN 上傳 latest_signal.json（原 GH_PAT 已過期 401）
   issues: write                # LINE 推播失敗時開 Issue 備援通知（GitHub 會寄 email）
